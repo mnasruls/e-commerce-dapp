@@ -8,11 +8,25 @@ const hre = require("hardhat")
 const { items } = require("../src/items.json")
 
 const tokens = (n) => {
-  return ethers.utils.parseUnits(n.toString(), 'ether')
+  return hre.ethers.parseUnits(n.toString(), 'ether')
 }
 
 async function main() {
+  const [deployer] = await hre.ethers.getSigners()
 
+  const Ecommerce = await hre.ethers.getContractFactory("ECommerce")
+  const contractDeployed = await Ecommerce.deploy()
+  await contractDeployed.waitForDeployment()
+
+  console.log(`Deployed Ecommerce contract at ${await contractDeployed.getAddress()}`)
+
+  // listing item
+  for (let i = 0; i < items.length; i++) {
+    const item = items[i]
+    const tx = await contractDeployed.connect(deployer).listProduct(item.id, item.name, item.category, item.image, tokens(item.price), item.rating, item.stock)
+    await tx.wait()
+    console.log(`Listed item ${item.name}`)
+  }
 }
 
 // We recommend this pattern to be able to use async/await everywhere
