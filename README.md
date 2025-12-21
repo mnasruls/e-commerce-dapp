@@ -45,6 +45,11 @@ npx hardhat test
 - Video resource I followed: https://www.youtube.com/watch?v=jcgfQEbptdo
 - Where I started learning Solidity: https://cryptozombies.io
 
+## Architecture Flow
+The flow diagram below illustrates the basic interaction between the frontend (React), the smart contract (Solidity on Hardhat), and MetaMask.
+
+![Project Flow](./flow.png)
+
 ## Notes
 - This repository is a hands-on practice project. Expect breaking changes and rapid iterations.
 - Do not use this code in production environments.
